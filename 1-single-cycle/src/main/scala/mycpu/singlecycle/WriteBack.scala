@@ -35,8 +35,18 @@ class WriteBack extends Module {
   // exactly in a cycle in which the architectural state of some register changes because of
   // this instruction, and the retire record below reports that change (bootcamp 5.4; handout
   // §T1.2 and §T1.7).
-  val value = ?
-  val changes = ?
+  val value = Wire(UInt(32.W))
+
+  value := io.pc_plus4
+  when(io.rd_source === RdSource.Alu) {
+    value := io.alu_result
+  }.elsewhen(io.rd_source === RdSource.Load) {
+    value := io.load_value
+  }.elsewhen(io.rd_source === RdSource.Link) {
+    value := io.pc_plus4
+  }
+
+  val changes = io.commit && io.rd_write && (io.rd =/= 0.U)
 
   io.reg_wen      := changes
   io.reg_wdata    := value
