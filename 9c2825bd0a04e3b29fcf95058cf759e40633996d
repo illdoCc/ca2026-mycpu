@@ -1,0 +1,41 @@
+{
+ "schema": 2,
+ "student": "P76144477",
+ "email": "103tony50505@gmail.com",
+ "head": "9c2825bd0a04e3b29fcf95058cf759e40633996d",
+ "base": "9047337a372ceb6548eb28d612e19a4183eed9ce",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/CPU.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/DataBus.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/Execute.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionDecode.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionFetch.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/WriteBack.scala",
+  "software/programs/quiz-arith/routines.S",
+  "software/programs/quiz-enc/routines.S",
+  "software/programs/quiz-nn/routines.S",
+  "software/programs/quiz-sine/routines.S"
+ ],
+ "change_sha256": "5e3befd4b5db947bf60150576d80c156abca7276c0f8d1856d49997bee4d3eb4",
+ "questions": [
+  {
+   "file": "software/programs/quiz-enc/routines.S",
+   "line": 55,
+   "exercise": null,
+   "quote": "    slli    t1, a3, 20",
+   "prompt": "What is this instruction for in your routine, and what would one call cost (more or fewer cycles, and why) without it?",
+   "answer": "It shifts offset bit 11 into the sign bit of t1. The following bgez tests bit and skips the ori when it is zero. Otherwise, ori sets instruction bit 7, uired by the B-type encoding.\n\nOn T1, removing the shift saves one cycle if the branch outcome stays the same. However, t1 would contain a stale value, so the branch could incorrectly execute or skip ori."
+  },
+  {
+   "file": "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+   "line": 123,
+   "exercise": "1.6",
+   "quote": "      1.U -> raw(15, 0),",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "1.U means a halfword access. raw(15, 0) keeps exactly 16 bits and zero-extends them for the retire record. A narrower slice loses data, while a wider one includes unrelated bits."
+  }
+ ],
+ "answered_at": "2026-12-25T16:43:26+0800"
+}
