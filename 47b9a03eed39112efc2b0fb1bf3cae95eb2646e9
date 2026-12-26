@@ -1,0 +1,41 @@
+{
+ "schema": 2,
+ "student": "P76144477",
+ "email": "103tony50505@gmail.com",
+ "head": "47b9a03eed39112efc2b0fb1bf3cae95eb2646e9",
+ "base": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/CPU.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/DataBus.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/Execute.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionDecode.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionFetch.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/WriteBack.scala",
+  "software/programs/quiz-arith/routines.S",
+  "software/programs/quiz-enc/routines.S",
+  "software/programs/quiz-nn/routines.S",
+  "software/programs/quiz-sine/routines.S"
+ ],
+ "change_sha256": "5e3befd4b5db947bf60150576d80c156abca7276c0f8d1856d49997bee4d3eb4",
+ "questions": [
+  {
+   "file": "software/programs/quiz-enc/routines.S",
+   "line": 55,
+   "exercise": null,
+   "quote": "    slli    t1, a3, 20",
+   "prompt": "What is this instruction for in your routine, and what would one call cost (more or fewer cycles, and why) without it?",
+   "answer": "It moves offset bit 11 to the sign bit of t1 so bgez can decide whether to set instruction bit 7. Removing it saves one cycle if the branch outcome stays the same, but stale t1 could change the branch outcome and produce an incorrect encoding."
+  },
+  {
+   "file": "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+   "line": 123,
+   "exercise": "1.6",
+   "quote": "      1.U -> raw(15, 0),",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "1.U selects a halfword access. raw(15, 0) keeps exactly 16 bits and zero-extends them for the retire record. A narrower slice loses data, while a wider one includes unrelated bits."
+  }
+ ],
+ "answered_at": "2026-12-26T17:32:15+0800"
+}
